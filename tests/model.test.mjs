@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as model from '../model.mjs';
+test('filter all returns all projects',()=>assert.deepEqual(model.filterProjects('all'),model.projects));
+test('apps and sites filter only matching categories',()=>{for(const c of ['app','site']){const list=model.filterProjects(c);assert.ok(list.length>0);assert.ok(list.every(p=>p.category===c));}});
+test('invalid filters reset to all',()=>assert.deepEqual(model.filterProjects('unknown'),model.projects));
+test('private projects never publish a repo or a live URL',()=>{const privateProjects=model.projects.filter(p=>p.private);assert.ok(privateProjects.length);for(const p of privateProjects){assert.equal(p.repo,undefined);assert.equal(p.url,undefined);}});
+test('project ids unique, has required content and real public links',()=>{assert.equal(new Set(model.projects.map(p=>p.id)).size,model.projects.length);for(const p of model.projects){for(const key of ['title','summary','problem','approach','learned','status'])assert.ok(p[key]);if(p.repo)assert.match(p.repo,/^https:\/\/github\.com\/vviniciuslimma\//);}});
+test('habit demo toggles immutably and recalculates progress',()=>{const start=model.initialHabits();assert.equal(model.habitProgress(start).done,1);const next=model.toggleHabit(start,'code');assert.equal(model.habitProgress(next).done,2);assert.equal(model.habitProgress(start).done,1);assert.equal(model.habitProgress(model.toggleHabit(next,'code')).done,1);});
+test('unknown task preserves state',()=>assert.deepEqual(model.toggleHabit(model.initialHabits(),'unknown'),model.initialHabits()));
