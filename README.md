@@ -1,17 +1,12 @@
 # Dev Track | Vinicius Lima
 
-Vitrine pessoal separada do currículo. HTML, CSS e JavaScript nativos, sem dependências e sem banco de dados. Os projetos, habilidades e estudos são descritos de forma factual; imagens dos projetos são ilustrações, não capturas de dados reais. O laboratório do Habbit é apenas uma simulação sem persistência.
+Vitrine pessoal independente do currículo. Edição 02: direção visual de laboratório criativo, retrato ilustrado já presente no portfólio, seis projetos em galeria navegável, filtros, estudos de caso, demonstração semanal de hábitos com dados fictícios e linha do tempo. A prévia do Chalé Pavão vem do portfólio; os demais desenhos dos projetos são ilustrações conceituais. Treinago permanece privado.
 
 ## Rodar e testar
 - Execute `python -m http.server 8000` e abra http://localhost:8000.
 - Execute `node --test tests/model.test.mjs`.
-- Para publicar no GitHub Pages ou outra hospedagem estática, use a raiz da branch `main`. Arquivos e rotas são relativos.
-- Conteúdo dos projetos: `model.mjs`; seções de habilidades/diário: `index.html`.
-- Visual: `style.css`. Interações: `app.mjs`.
-- Treinago permanece privado. Links externos e tecnologias devem ser revisados ao atualizar o conteúdo.
+- Para publicação estática, use a raiz da branch main.
+- Conteúdo e filtros: model.mjs; estrutura: index.html; visual: style.css; comportamento: app.mjs.
 
-## Referências de direção criativa
-- [Bruno Simon](https://bruno-simon.com/) — exploração como experiência.
-- [Dennis Snellenberg](https://dennissnellenberg.com/work) — hierarquia e projetos.
-- [Josh Comeau](https://www.joshwcomeau.com/blog/how-i-built-my-blog-v2/) — demonstrações interativas.
-- [Brittany Chiang](https://brittanychiang.com/) — narrativa de projetos.
+## Referências criativas
+Bruno Simon, Dennis Snellenberg, Josh Comeau e Brittany Chiang.

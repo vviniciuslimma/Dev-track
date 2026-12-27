@@ -12,3 +12,8 @@ export function filterProjects(category){return ['app','site'].includes(category
 export const initialHabits=()=>[{id:'read',title:'Ler',done:true},{id:'code',title:'Praticar código',done:false},{id:'english',title:'Estudar inglês',done:false}];
 export const toggleHabit=(habits,id)=>habits.map(h=>h.id===id?{...h,done:!h.done}:h);
 export function habitProgress(habits){const done=habits.filter(h=>h.done).length;return {done,total:habits.length,percent:habits.length?Math.round(done/habits.length*100):0};}
+export function gallerySelection(category,id){const list=filterProjects(category);return list.find(p=>p.id===id)||list[0];}
+export function galleryStep(category,id,direction){const list=filterProjects(category);const index=list.indexOf(gallerySelection(category,id));return list[(index+(direction<0?-1:1)+list.length)%list.length];}
+export const weekDays=[['seg','Segunda'],['ter','Terça'],['qua','Quarta'],['qui','Quinta'],['sex','Sexta'],['sab','Sábado'],['dom','Domingo']];
+export function initialWeek(){const done=[['read'],['read'],['read','english'],[],['code'],['read','code','english'],[]];return Object.fromEntries(weekDays.map(([id],i)=>[id,initialHabits().map(h=>({...h,done:done[i].includes(h.id)}))]));}
+export function toggleWeekHabit(week,day,id){return day in week?{...week,[day]:toggleHabit(week[day],id)}:week;}
