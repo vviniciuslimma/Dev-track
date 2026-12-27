@@ -48,3 +48,53 @@ body{font-family:Arial,Helvetica,sans-serif}button:focus-visible,a:focus-visible
 .demo-week button:hover:not([aria-pressed=true]){background:#dcd0ee}
 @media(max-width:440px){.demo-week{gap:3px}.demo-week button{font-size:11px;gap:6px;padding:7px 1px;min-height:52px}.demo-week button i{height:5px;width:5px}.demo-week button>div{gap:2px}}
 @media(max-width:760px){.portrait-stage .tag-two{top:49%;right:-1%}.section[id],.lab[id]{scroll-margin-top:145px}}
+
+/* Independent Dev Track Circuit — interactive wayfinding */
+.circuit-section{padding-top:72px;padding-bottom:76px}
+.circuit-section .section-head{margin-bottom:30px}.circuit-section .section-title h2{font-size:clamp(3rem,5.6vw,5.5rem)}
+.circuit-console{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);border:1px solid #4c6c60;background:#152c32;box-shadow:9px 9px 0 #b6cbb7;max-width:100%;overflow:hidden}
+.circuit-map-shell{min-width:0;background:radial-gradient(ellipse at 45% 42%,#33534d 0%,#192c34 78%);color:#d5e9da;border-right:1px solid #526f62}
+.circuit-map-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;color:#bad1c1;border-bottom:1px solid #47665c;font-family:monospace;font-size:13px}
+.circuit-map-head>div{display:flex;align-items:center;gap:10px}
+.circuit-map-head b{font:700 15px Arial,Helvetica,sans-serif;color:#e7f1e1}
+.track-signal{width:8px;height:8px;border-radius:50%;background:#c3efb2;box-shadow:0 0 0 4px #c3efb22a}
+.circuit-map{width:100%;max-width:750px;margin:auto;position:relative;aspect-ratio:570/455}
+.circuit-map svg{display:block;width:100%;height:auto}
+.circuit-svg-label text{font-size:13px;font-weight:700;fill:#d6e7d9;letter-spacing:.01em}
+.circuit-svg-label .circuit-start-caption{font:11px monospace;letter-spacing:.08em;fill:#a7beac}
+.circuit-center text{font-weight:900;letter-spacing:-.1em;fill:#d9edd3;font-size:42px}
+.circuit-center .circuit-center-small{font:10px monospace;letter-spacing:.18em;fill:#b3cbb8}
+.station-pin{position:absolute;left:var(--px);top:var(--py);transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid #bfd1c2;background:#243c40;color:#e5f2e3;display:grid;place-items:center;cursor:pointer;font:700 13px monospace;box-shadow:0 0 0 4px #142b2f99;z-index:2;transition:background .18s,border-color .18s,box-shadow .18s}
+.station-pin[aria-pressed=true]{background:#c2edb0;color:#233b30;border-color:#ecffe3;box-shadow:0 0 0 5px #b9ebaa44}
+.station-pin:hover{background:#d4f4bd;color:#244431}
+.circuit-map-foot{padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:#c7dacf;border-top:1px solid #4a665e}
+.circuit-map-foot>span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.circuit-map-foot i{width:10px;height:10px;border-radius:50%;background:#bceba9;border:1px solid #e5fbdc}
+.circuit-map-foot .car-key{border-radius:2px;background:#ffbc86;border-color:#ffdbbb}
+#circuit-lap{color:#dcefd9;background:#223e3c;border:1px solid #6f8b7c;padding:10px 14px;min-height:43px;font-weight:700;font-size:13px}
+#circuit-lap:hover{background:#355741}
+#circuit-lap span{font-size:17px;margin-left:5px}
+.circuit-sidebar{display:flex;flex-direction:column;min-width:0;background:#e5ecdf;color:#253e33}
+.circuit-stage{padding:24px 27px 20px;flex:1}
+.circuit-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#4b6657;gap:12px;padding-bottom:13px;border-bottom:1px solid #b4c7b5}
+#circuit-counter{font-family:monospace;font-weight:700;color:#557b5f}
+.circuit-status{display:flex;align-items:center;gap:12px;margin:20px 0 12px}
+#circuit-number{font-size:65px;font-family:"Arial Black",Arial,sans-serif;line-height:.9;font-weight:900;letter-spacing:-.08em;color:#658e67}
+#circuit-subtitle{background:#bce6ad;color:#2b4b37;border:1px solid #9abd92;padding:7px 12px;font-size:13px;font-weight:700}
+.circuit-stage h3{font-size:clamp(2.4rem,4.4vw,4.2rem);line-height:1.05;letter-spacing:-.075em;color:#213d32;margin:10px 0 14px;overflow-wrap:anywhere}
+.circuit-stage p{font-size:16px;color:#506a59;line-height:1.6;min-height:79px}
+.circuit-cta{background:#224b37;color:#eff8ea;min-height:45px;border:0;border-radius:0;font-weight:700;margin-top:17px;box-shadow:4px 4px 0 #abc7a8}
+.circuit-cta:hover{background:#3e6b48}
+.circuit-sectors{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #a9baab;gap:0}
+.circuit-sectors button{display:flex;align-items:center;gap:8px;text-align:left;color:#315543;background:#dce7d8;border:0;border-bottom:1px solid #a9baab;border-right:1px solid #a9baab;min-height:55px;padding:12px 14px;font-size:14px;font-weight:700}
+.circuit-sectors button b{font-family:monospace;color:#567b61;font-size:13px}
+.circuit-sectors button:nth-child(2n){border-right:0}
+.circuit-sectors button[aria-pressed=true]{background:#bddbaa;color:#203e2f;box-shadow:inset 4px 0 0 #618b66}
+.circuit-sectors button:hover:not([aria-pressed=true]){background:#cce0c8}
+.circuit-controls{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:15px 22px;color:#587260;font-size:12px;text-align:center}
+.circuit-controls button{background:#244533;color:#e4efdc;border:1px solid #67886c;width:44px;height:44px;font-size:22px;display:grid;place-items:center;margin:0}
+.circuit-controls button:hover{background:#4a754e}
+@media(max-width:1050px){.circuit-console{grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr)}.circuit-stage{padding:19px}.circuit-stage p{min-height:0}.circuit-status{margin:14px 0 8px}.circuit-map-head{padding:14px}.circuit-map-foot{padding:12px}.circuit-sectors button{padding:12px 10px}}
+@media(max-width:760px){.header nav{gap:0}.header nav a{font-size:12px}.circuit-section{padding-top:48px;padding-bottom:50px}.circuit-console{grid-template-columns:1fr;box-shadow:5px 5px 0 #b6cbb7}.circuit-map-shell{border-right:0;border-bottom:1px solid #526f62}.circuit-map-head{padding:12px;font-size:10px}.circuit-map-head b{font-size:13px}.circuit-map-head>div{gap:7px}.circuit-map-foot{padding:10px 12px;gap:6px;font-size:11px}.circuit-map-foot>span{gap:5px}.circuit-map-foot i{width:8px;height:8px}#circuit-lap{padding:8px 9px;font-size:12px;min-height:43px}.circuit-svg-label text{font-size:16px}.circuit-svg-label .circuit-start-caption{font-size:13px}.station-pin{width:30px;height:30px;font-size:11px;box-shadow:0 0 0 3px #142b2f99}.station-pin[aria-pressed=true]{box-shadow:0 0 0 3px #b9ebaa55}.circuit-stage{padding:19px 17px}.circuit-stage h3{font-size:39px}.circuit-status{margin:17px 0 8px}#circuit-number{font-size:54px}.circuit-stage p{font-size:15px}.circuit-sectors button{padding:12px;font-size:13px}.circuit-controls{padding:12px 16px}.circuit-map-foot span:nth-child(2){display:none}}
+@media(max-width:355px){.header nav a{font-size:11px}.circuit-svg-label text{font-size:15px}.station-pin{width:27px;height:27px}.circuit-map-head{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.station-pin{transition:none}}
